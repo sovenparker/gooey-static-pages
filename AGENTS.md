@@ -261,24 +261,32 @@ app (gooey-server), which should list this file.
 
 ## 7. Every colour, font, size and space comes from a design token
 
-The design system is gooey-server's: the `--gooey-*` tokens of the main Gooey.AI app. `src/styles/tokens.css` holds the
-same set under the same names; `docs/design-tokens.md` says where the two still differ. Pages drifted apart when each
-wrote its own hex values and pixel sizes, so whenever you write or change CSS:
+The design system is GAIDS, in Figma, and its values are the source of truth (`GAIDS guidelines.md` says how to use it).
+`src/styles/tokens.css` holds it as `--gooey-*` tokens, under gooey-server's names where the main app has the token;
+`docs/design-tokens.md` says where gooey-server is still behind. Pages drifted apart when each wrote its own hex values
+and pixel sizes, so whenever you write or change CSS:
 
 - **Use a `--gooey-*` token for every colour, font family, font size, font weight, line height, letter spacing, border
   radius and spacing** (margin, padding, gap, inset, top/right/bottom/left): `color: var(--gooey-ink)`,
   `gap: var(--gooey-space-3)`, `font-size: var(--gooey-text-md)`, `font-weight: var(--gooey-weight-semibold)`,
   `line-height: var(--gooey-leading-tight)`, `border-radius: var(--gooey-radius-xs)`. Never a hex, `rgb()`,
   `hsl()`, colour name, or a px/rem/em value for any of those. `0`, `auto` and percentages are fine.
+- **Text and UI use semantic tokens** (`--gooey-ink`, `--gooey-brand-teal`). The primitives (`--gooey-teal-700`,
+  `--gooey-neutral-200`) are for SVG shapes, chart and illustration fills. In `tokens.css`, a semantic colour points at a
+  primitive, never at a hex.
+- **Radius goes by role:** `xs` (8px) for buttons, inputs, tags and chips; `sm` (12px) for menus and inner cards; `md`
+  (16px) for cards, panels and dialogs; `full` only for circles. No pill shapes.
+- **Shadow only on what covers content:** menus, tooltips and dialogs take `--gooey-shadow-overlay`. Anything resting on
+  the page has a border, not a shadow.
 - **If no token fits, stop and ask.** Don't write the raw value, don't round to the nearest token without saying so,
   and don't add a token on your own. Say which token is closest and what the design asked for.
-- **Don't invent or redefine tokens.** A token is added to `tokens.css` only once the team agrees: with gooey-server's
-  exact name and value if the server has it, otherwise in the file's "only on these pages" block and in
-  `docs/design-tokens.md`. A page never redefines a token (`:root { --gooey-ink: ... }`) or keeps a scale of its own
+- **Don't invent or redefine tokens.** A token is added to `tokens.css` only once the team agrees, with GAIDS's
+  value, and gooey-server's name if the server has it, otherwise its GAIDS name; list it in `docs/design-tokens.md`.
+  A page never redefines a token (`:root { --gooey-ink: ... }`) or keeps a scale of its own
   (`--space-2: 8px`). It may alias a token for a role (`--text-primary: var(--gooey-ink)`) and keep layout values
   the server has no token for (`--maxw`, `--section-space`; the list is `LAYOUT` in `scripts/check_tokens.py`).
-- **Don't resolve an "open" token yourself.** Where gooey-server and this repo disagree, `tokens.css` keeps this
-  repo's value and says "open"; the decision is the team's.
+- **Where gooey-server and GAIDS disagree, GAIDS wins here.** Note the difference in `docs/design-tokens.md`; don't copy
+  the server's value back. If GAIDS itself is unclear, ask the designer.
 - Widths, heights, border widths, breakpoints and durations aren't tokens.
 
 ```bash

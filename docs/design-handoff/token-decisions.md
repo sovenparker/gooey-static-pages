@@ -4,7 +4,18 @@ For the designer, and the Claude helping them. Every place where this repo's des
 gooey-server or with Figma, with the options and an empty **Decision** line for each. Fill the decisions in (or
 have Claude do it as you decide), then have Claude apply them using the last section, **Applying the decisions**.
 
-Nothing here has been decided yet unless it says so. Every value below still renders as it does today.
+**Status, 2026-12-17: sections 1 to 6 are decided and applied on this branch; section 7 is still open.** Each
+decision follows the live GAIDS file in Figma (the source of truth), the designer's own records in gooey-server
+(`DESIGN_TOKENS.md`, `GAIDS_CHANGELOG.md`, `GAIDS_MAPPING.md`) and `GAIDS guidelines.md`, or an answer the designer
+gave on 2026-12-17 (marked "asked"). The tables keep the values from before the decisions. `docs/design-tokens.md` describes the result, and
+lists where gooey-server is still behind GAIDS.
+
+Two rules behind all of it (asked):
+
+- **Primitives and semantics.** The full GAIDS ramps (`--gooey-teal-50` to `-950`, and so on) are in `tokens.css`, for
+  SVG shapes and fills. Text and UI use a semantic token, and a semantic token points at a primitive, never at a hex.
+- **Names.** Existing names stay, in step with gooey-server. New tokens take GAIDS's names. A full rename waits for
+  gooey-server.
 
 ## The sources, and how they disagree
 
@@ -48,7 +59,13 @@ cards (Figma: 12px) must move to `--gooey-radius-sm` to stay 12, and the other `
 Options: (a) follow it here once it merges on gooey-server `master`; (b) follow it here now; (c) don't follow it, and
 say which values should differ.
 
-**Decision:** _(open)_
+**Decision (2026-12-17): (b), follow it now.** Every value in the table is GAIDS's live value. The sync also missed
+three that GAIDS has settled, taken here too: `--gooey-line-strong` `#8c8f99` (was `#b9b9b9`), `--gooey-danger`
+`#c11417` (was `#c0392b`) and `--gooey-warn` `#a36100`. `--gooey-status-running-ink` isn't used here, so it isn't copied.
+
+Radii are GAIDS's three steps, used by role: 8 (`xs`: buttons, inputs, tags, chips), 12 (`sm`: menus and inner cards),
+16 (`md`: cards, panels, dialogs). Every use moved with its size, so a 12px card stays 12px. `lg` and `pill` are gone:
+GAIDS has neither, and the designer's rule is no pill shapes. `full` is for circles only.
 
 ---
 
@@ -64,14 +81,17 @@ Switching to the server's value turns the MegaMenu's hover tint cool grey, away 
 take the server's value; keep the warm one under another name (Figma's hover has no variable either: a new
 `--gooey-bg-hover` `#f0eeeb`?); or ask gooey-server to take the warm one.
 
-**Decision:** _(open)_
+**Decision (2026-12-17): keep the warm one, at GAIDS's exact `#f0eeeb`.** Figma's `bg/hover` is now a real variable
+pointing at surface/200. Hover tints use the new `--gooey-bg-hover`; gooey-server's cool grey is off GAIDS.
 
 ### 2.2 Font fallbacks: `--gooey-font-ui`, `--gooey-font-heading`
 
 Both start with Inter / Domine. After that, this repo falls back to system fonts; gooey-server falls back to
 `basiercircle`, the app's old face, which these pages never load. Only visible if Inter or Domine fail to load.
 
-**Decision:** _(open)_
+**Decision (2026-12-17): gooey-server's stacks.** GAIDS's font variables spell them out: `"Inter", basiercircle,
+sans-serif` and `"Domine", basiercircle, Georgia, serif`. sovereignty never loaded Inter (its `@import` came after
+another rule, so browsers ignored it, and system fonts hid that); it loads it now.
 
 ---
 
@@ -85,7 +105,9 @@ Both start with Inter / Domine. After that, this repo falls back to system fonts
 
 Options: one brand teal everywhere (which?), or keep two (an accent and a darker brand mark).
 
-**Decision:** _(open)_
+**Decision (2026-12-17, asked): `--gooey-brand-teal` `#00665c` (GAIDS brand/gooey-teal, teal/800) for text and UI:**
+links, labels, bars, icons, focus rings. The teal ramp stays for SVG shapes and fills, such as sovereignty's globe and
+charts (`--gooey-teal-700`). The language CSS's `--gooey-teal` is `#00665c` too.
 
 ### 3.2 Brand blue, and the MegaMenu's link colour
 
@@ -101,7 +123,8 @@ Options: one brand teal everywhere (which?), or keep two (an accent and a darker
 to `#2f2db5` changes nothing else. Options: set `--gooey-blue` to `#2f2db5`; add `--gooey-brand-blue` `#2f2db5` (to
 gooey-server too); and say whether language-evaluation's tabs go back to indigo.
 
-**Decision:** _(open)_
+**Decision (2026-12-17): `--gooey-brand-blue` `#2f2db5`** (GAIDS brand/blue) for the MegaMenu's links, so text and arrow
+match and the contrast passes. language-evaluation's tabs and phase headings go back to it from grey.
 
 ### 3.3 Dimmed backdrops
 
@@ -114,7 +137,10 @@ gooey-server too); and say whether language-evaluation's tabs go back to indigo.
 
 Options: one scrim for everything; a light one (menus) and a heavy one (image viewers).
 
-**Decision:** _(open)_
+**Decision (2026-12-17): one scrim, GAIDS's `bg/scrim`: ink at 50%.** Image viewers and dialogs use it as it is
+(digital-public-good, language-evaluation, ecocost). The MegaMenu uses it at 35%, as drawn in all ten Figma frames.
+White text doesn't reach 4.5:1 on this lighter backdrop, so ecocost's close button and language-evaluation's caption
+now sit on `--gooey-bg-page` in ink.
 
 ### 3.4 Control height
 
@@ -122,7 +148,9 @@ Buttons here are 36px (digital-public-good's `--control-height`, an exception; t
 topbar). gooey-server's `--gooey-control-height` is 40px ("text inputs and selects"). Options: a 36px token
 (`--gooey-control-height-sm`?), or 40px buttons.
 
-**Decision:** _(open)_
+**Decision (2026-12-17): 36px.** GAIDS `control/height` is 36 for every single-line control in a row (settled
+2026-11-20). `--gooey-control-height` is now 36px here, and research's filter chips (40px) use it too; gooey-server's
+40px needs to follow.
 
 ### 3.5 Shadows
 
@@ -130,7 +158,10 @@ topbar). gooey-server's `--gooey-control-height` is 40px ("text inputs and selec
 (sm, 1), sovereignty and ecocost (md, 1 each). gooey-server has no shadow on `master`; its Figma sync adds
 `--gooey-shadow-overlay` `0 1px 5px #0000001a` (Figma's Elevation/3, which the MegaMenu panels are drawn with).
 
-**Decision:** _(open)_
+**Decision (2026-12-17): `--gooey-shadow-overlay`** (Elevation/3 Overlay) for menus, tooltips and dialogs; `shadow-sm`
+and `shadow-md` are deleted. GAIDS gives elevation only to parts that cover content ("GAIDS guidelines.md", N2), so
+three raw shadows this section didn't list are gone too: ecocost's figures and data tables, and language-evaluation's
+hero image. Each keeps its 1px border. digital-public-good's image viewer is borderless with the overlay shadow (S8).
 
 ### 3.6 Error colours (ecocost's playground)
 
@@ -140,7 +171,8 @@ ecocost's error box had `#8a2d1c` text, `#f0c2b8` border and `#fdf4f2` backgroun
 `status-warn`, `status-running`, `status-ink`/`-muted`/`-line`), which this repo hasn't copied. Options: copy the
 server's `status-*` tokens and use the error trio; keep the rounding.
 
-**Decision:** _(open)_
+**Decision (2026-12-17): GAIDS's error set:** `--gooey-run-error-bg` `#fff1f1`, `--gooey-run-error-line` `#ffc7c8`, and
+`--gooey-danger` `#c11417` for the text. Not the server's `status-*` tokens: GAIDS removed them as duplicates.
 
 ---
 
@@ -162,7 +194,20 @@ For each: add it to gooey-server, replace it with one of the server's, or delete
 | `--gooey-shadow-sm`, `-md` | see 3.5 | | `--gooey-shadow-overlay` (Figma sync only) |
 | Language CSS only: `--gooey-teal`, `--gooey-mint`, `--gooey-yellow`, `--gooey-lilac` | `#007f73`, `#d8f7ee`, `#ffcf26`, `#e1dcff` | 2, 1, 2, 0 | decided for Phase 7 of the migration; revisit with 3.1 |
 
-**Decisions:** _(open, one per row)_
+**Decisions (2026-12-17):**
+
+| Token | Decision |
+|---|---|
+| `--gooey-ink-soft`, `--gooey-ink-meta` | Deleted. Both become `--gooey-ink-muted` (text/secondary). Only the MegaMenu eyebrows and language-evaluation's timeline use `--gooey-text-tertiary` |
+| `--gooey-white` | A primitive now. Pages use `--gooey-bg-page`, `--gooey-bg-input` or `--gooey-text-inverse` |
+| `--gooey-surface-150` | Deleted |
+| `--gooey-surface-300` | Its one use is now `--gooey-row-selected` (bg/selected) |
+| `--gooey-teal-700`, `-800` | Primitives, at GAIDS's values; see 3.1 |
+| `--gooey-blue` | Deleted; see 3.2 |
+| `--gooey-blue-soft`, `--gooey-blue-tint` | Deleted. sovereignty's callout is GAIDS's neutral info notice (`--gooey-surface-100`, `--gooey-line-soft`); icons on dark use `--gooey-teal-400` |
+| `--gooey-green` | Deleted: in GAIDS, teal covers green |
+| `--gooey-shadow-sm`, `-md` | Deleted; see 3.5 |
+| Language CSS only | `--gooey-teal` settled (3.1). Mint, yellow and lilac stay until Phase 7 moves those pages onto the shared tokens |
 
 ---
 
@@ -188,7 +233,14 @@ gooey-server's own 4px rule would remove most of these: for example `--gooey-spa
 
 Options: extend the scales (server change), or keep these as exceptions or roundings. Say which per row.
 
-**Decision:** _(open)_
+**Decision (2026-12-17): don't extend the space scale.** GAIDS stops at space/6 on purpose, and larger values stay
+literals, so the exceptions above stay. The roundings are reversed to Figma's values:
+
+- MegaMenu: 32px after the logo and as panel padding, 2px gaps (GAIDS space/half, `--gooey-space-half`), 18px phone
+  group labels (`--gooey-text-h3`), 0.06em eyebrow tracking.
+- digital-public-good's h1: GAIDS Heading/H1, `--gooey-text-h1` (40px).
+- Hero titles on research, ecocost and language-evaluation (asked): GAIDS Display, 48px, regular weight, -0.02em
+  tracking; 32px on phones.
 
 ---
 
@@ -210,19 +262,24 @@ translucent colours → mixes of `--gooey-ink`, `--gooey-white` or teal; `0 0 16
 **Worth a look first:** research's cards went from 24px corners to `--gooey-radius-pill` (32px); the error box
 (section 3.6); the indigo tabs (section 3.2); the hero titles (section 5).
 
-**Decision:** _(open: list any to reverse)_
+**Decision (2026-12-17): reversed, to GAIDS's values,** through sections 1 to 5: every MegaMenu rounding, the error
+box, the indigo tabs and the hero titles. research's cards are 16px: GAIDS has no 24px or 32px radius. Kept: `#e6edf3`
+and `rgb(35, 40, 55)`, whose replacements are GAIDS colours.
 
 ---
 
 ## 7. Other design calls (not tokens)
 
+Still open: nothing on record settles these, so the code is unchanged.
+
 1. **Phone menu:** the Figma file's "Mobile options" page has two alternatives (drill-in, in place) to the accordion
-   that's built. Keep the accordion? **Decision:** _(open)_
+   that's built. Keep the accordion? On record: on 2026-12-02 the designer asked to leave that page alone and went on
+   refining the accordion. **Decision:** _(open; keeping the accordion)_
 2. **Phone layout from 1080px down**, not Figma's 992: the desktop header needs about 1052px. OK? **Decision:**
    _(open)_
 3. **Signed in**, the header's button reads "Hi, <name>" (gooey.ai swaps the exact text "Login", so the button says
-   "Login", not "Log in"), and Book a demo stays visible. Figma's account menu and phone account sheet were left
-   out. OK? **Decision:** _(open)_
+   "Login", not "Log in"), and Book a demo stays visible. Figma has an account menu, matching the product sidebar's,
+   and a phone account sheet; both were left out. OK? **Decision:** _(open)_
 4. **ecocost's "Get involved" cards** stop 36px short of the right edge (the section's own 1260px cap). Let them fill
    the column? **Decision:** _(open)_
 
@@ -234,10 +291,9 @@ You're working in the gooey-static-pages repo, on branch `design/token-decisions
 of the Astro migration (`docs/astro-migration.md`), so it has every page built with Astro, the MegaMenu, and the
 shared tokens. Read `AGENTS.md` (sections 4 and 7), `docs/design-tokens.md` and `src/styles/tokens.css` first.
 
-- **`src/styles/tokens.css` first block mirrors gooey-server.** Change a value there only together with the same
-  change in gooey-server (`gooey-gui/app/styles/app.css`); write the server change as its own PR in that repo, or note
-  it for the maintainer. Tokens only these pages have go in the file's second block. Never redefine a token inside a
-  page.
+- **`src/styles/tokens.css` follows GAIDS** (since 2026-12-17): primitives first, then semantic tokens pointing at them.
+  Where gooey-server (`gooey-gui/app/styles/app.css`) is behind, list it in `docs/design-tokens.md` for the maintainer.
+  Never redefine a token inside a page.
 - **Where things are:** Astro pages are `src/pages/<name>/index.astro`; the header `src/components/Header.astro` and
   `MegaLink.astro`, its content `src/data/mega-menu.ts`; the footer `src/components/Footer.astro`. `sovereignty` and
   `rural-journalism` are hand-written HTML in `public/` with their own `:root` copy of the tokens (they move to Astro
