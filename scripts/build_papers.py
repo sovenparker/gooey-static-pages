@@ -147,19 +147,22 @@ STYLE = """
         font-display: swap;
       }
       :root {
-        --gooey-ink: rgb(10, 16, 33);
-        --gooey-ink-muted: rgb(75, 88, 122);
-        --gooey-ink-meta: rgb(99, 99, 99);
-        --gooey-white: rgb(255, 255, 255);
-        --gooey-surface-100: rgb(247, 245, 242);
-        --gooey-line-default: rgb(217, 217, 217);
-        --gooey-line-soft: rgb(230, 230, 230);
-        --gooey-teal-700: #00998a;
-        --gooey-font-ui:
-          "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
-          sans-serif;
-        --gooey-font-heading:
-          "Domine", "Source Serif Pro", Georgia, "Times New Roman", serif;
+        /* GAIDS primitives this page uses, then the semantic tokens that point at them (src/styles/tokens.css). */
+        --gooey-surface-0: #fffefd;
+        --gooey-surface-100: #f7f5f2;
+        --gooey-neutral-200: #e0e1e5;
+        --gooey-neutral-300: #d1d3d9;
+        --gooey-neutral-700: #565a66;
+        --gooey-neutral-950: #0a1021;
+        --gooey-teal-800: #00665c;
+        --gooey-ink: var(--gooey-neutral-950);
+        --gooey-ink-muted: var(--gooey-neutral-700);
+        --gooey-bg-page: var(--gooey-surface-0);
+        --gooey-line-default: var(--gooey-neutral-300);
+        --gooey-line-soft: var(--gooey-neutral-200);
+        --gooey-brand-teal: var(--gooey-teal-800);
+        --gooey-font-ui: "Inter", basiercircle, sans-serif;
+        --gooey-font-heading: "Domine", basiercircle, Georgia, serif;
       }
       *,
       *::before,
@@ -175,7 +178,7 @@ STYLE = """
         padding: 0;
       }
       body {
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
         color: var(--gooey-ink);
         font-family: var(--gooey-font-heading);
         font-weight: 400;
@@ -186,7 +189,7 @@ STYLE = """
         display: block;
       }
       a {
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
         text-decoration: none;
       }
       a:hover {
@@ -196,7 +199,7 @@ STYLE = """
       /* ---------- top bar ---------- */
       .topbar {
         border-bottom: 1px solid var(--gooey-line-soft);
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
         position: sticky;
         top: 0;
         z-index: 5;
@@ -234,7 +237,7 @@ STYLE = """
         display: flex;
         align-items: center;
         gap: 8px;
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
       }
       .topbar-right .sep {
         color: var(--gooey-line-default);
@@ -282,14 +285,14 @@ STYLE = """
         font-weight: 500;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
       }
       nav.toc a {
         color: var(--gooey-ink);
         text-wrap: pretty;
       }
       nav.toc a.active {
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
       }
       article {
         max-width: 760px;
@@ -325,7 +328,7 @@ STYLE = """
         flex-direction: column;
       }
       .authors .affil {
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
       }
 
       /* ---------- abstract ---------- */
@@ -345,7 +348,7 @@ STYLE = """
         font-weight: 500;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
         margin: 0;
       }
       .abstract p {
@@ -367,13 +370,13 @@ STYLE = """
       .abstract-meta .k {
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
         font-size: 12px;
         font-weight: 500;
         margin-right: 6px;
       }
       .abstract-meta .v {
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
       }
 
       /* ---------- body ---------- */
@@ -392,7 +395,7 @@ STYLE = """
         text-wrap: pretty;
       }
       article section h2 .secnum {
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
         font-family: var(--gooey-font-ui);
         font-size: 18px;
         margin-right: 12px;
@@ -453,7 +456,7 @@ STYLE = """
         font-family: var(--gooey-font-ui);
         font-size: 13px;
         font-style: normal;
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
       }
 
       /* sections that close the paper */
@@ -483,7 +486,7 @@ STYLE = """
         gap: 10px;
       }
       article section.ruled ol li .n {
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
         font-family: var(--gooey-font-ui);
         font-size: 13px;
         flex: none;
