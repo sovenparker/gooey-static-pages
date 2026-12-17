@@ -3,7 +3,7 @@
 
     python3 scripts/check_tokens.py
 
-The tokens are gooey-server's design system, in src/styles/tokens.css (AGENTS.md section 7). In every <style> block
+The tokens are GAIDS, the Figma design system, in src/styles/tokens.css (AGENTS.md section 7). In every <style> block
 and style="" attribute under src/, these must be built from var(--gooey-*) tokens, never written as literals:
 
   * colours, in any property: no #hex, rgb(), rgba(), hsl(), hsla() or colour name;
@@ -12,7 +12,7 @@ and style="" attribute under src/, these must be built from var(--gooey-*) token
     0, auto and percentages are allowed; any other length must come from a var().
 
 A page's own custom properties may only alias tokens (--text-primary: var(--gooey-ink)), except the layout values in
-LAYOUT, which the server has no tokens for. Widths, heights, border widths and breakpoints aren't checked. Every
+LAYOUT, which GAIDS has no tokens for. Widths, heights, border widths and breakpoints aren't checked. Every
 var(--gooey-*) must name a token tokens.css defines.
 
 Not checked: src/styles/tokens.css (it defines the values). A raw value with no token yet goes in EXCEPTIONS with its
@@ -31,7 +31,7 @@ import site_paths  # noqa: E402
 TOKENS = site_paths.SRC / "styles" / "tokens.css"
 SKIP = {TOKENS}
 
-# Page layout values: column widths and fluid section spacing. The server's set has nothing for them.
+# Page layout values: column widths and fluid section spacing. GAIDS has nothing for them.
 LAYOUT = {"--maxw", "--pad-x", "--pad-y", "--site-header-h", "--section-space", "--column-gap"}
 
 # Decided 2026-12-16: every Phase 3 page's hero starts 80px from the top of the page, under the fixed MegaMenu.
@@ -39,15 +39,15 @@ HERO_TOP = "hero top, 80px from the page top on every Phase 3 page (decided 2026
 # Kept exact (decided 2026-12-16): the theory timeline's icons sit on its line, in the list's indent.
 TIMELINE = "theory timeline geometry: icon, line and indent line up (kept exact, decided 2026-12-16)"
 
-# (file relative to src/, declaration as written, why it isn't a token yet). Each waits on a decision listed in
-# docs/design-tokens.md; when one is decided, change the CSS and delete its line here.
+# (file relative to src/, declaration as written, why it isn't a token). Decided 2026-12-17: the space scale stops at
+# GAIDS's space/6 (24px), and larger values stay literals, listed here. docs/design-tokens.md has the list too.
 EXCEPTIONS: list[tuple[str, str, str]] = [
+    ("components/Header.astro", "gap: 32px", "Figma's gap after the logo, past the 24px top of the scale"),
+    ("components/Header.astro", "padding-block: 32px", "Figma's panel padding, past the 24px top of the scale"),
+    ("components/Header.astro", "letter-spacing: 0.06em", "Figma's eyebrow tracking; GAIDS has no token for it"),
     ("components/Footer.astro", "padding: 54px var(--pad-x) 64px", "sovereignty's footer spacing, past the 24px top of the scale"),
     ("components/Footer.astro", "margin-top: 32px", "sovereignty's footer spacing, past the 24px top of the scale"),
     ("components/Footer.astro", "padding-top: 22px", "sovereignty's footer spacing, off the 4px step"),
-    ("pages/digital-public-good/index.astro", "--control-height: 36px", "the server's control height is 40px"),
-    ("pages/digital-public-good/index.astro", "font-size: 2.5rem", "the h1, past the server's largest step (2rem)"),
-    ("pages/digital-public-good/index.astro", "background: rgb(0 0 0 / 75%)", "image viewer backdrop; the scrim is 30%"),
     ("pages/digital-public-good/index.astro", "gap: 32px", "stacked columns on tablets, past the 24px top of the scale"),
     ("pages/ecocost/index.astro", "padding: 80px var(--pad-x) var(--gooey-space-6)", HERO_TOP),
     ("pages/lokalibrary/index.astro", "padding: 80px var(--pad-x) var(--gooey-space-6)", HERO_TOP),

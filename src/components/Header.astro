@@ -446,7 +446,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     flex: none;
     display: flex;
     align-items: center;
-    gap: var(--gooey-space-6);
+    gap: 32px;
   }
   .mega-logo {
     flex: none;
@@ -477,7 +477,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     cursor: pointer;
   }
   .mega-trigger:hover {
-    background: var(--gooey-surface-200);
+    background: var(--gooey-bg-hover);
     color: var(--gooey-ink);
   }
   .mega-trigger[aria-expanded="true"] {
@@ -509,7 +509,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 36px;
+    height: var(--gooey-control-height);
     padding: 0 var(--gooey-space-3);
     border: 1px solid transparent;
     border-radius: var(--gooey-radius-xs);
@@ -537,19 +537,19 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
   }
   .mega-btn-primary {
     background: var(--gooey-ink);
-    color: var(--gooey-bg-page);
+    color: var(--gooey-text-inverse);
   }
-  /* Figma: a 20% white wash over action/primary. */
+  /* GAIDS bg/primary-hover: a 10% white wash over action/primary. */
   .mega-btn-primary:hover {
-    background: color-mix(in srgb, var(--gooey-ink), var(--gooey-white) 20%);
+    background: color-mix(in srgb, var(--gooey-ink), var(--gooey-white) 10%);
   }
 
   .mega-eyebrow {
     font-size: var(--gooey-text-xs);
     font-weight: var(--gooey-weight-regular);
     line-height: var(--gooey-leading-normal);
-    letter-spacing: var(--gooey-tracking-caps);
-    color: var(--gooey-ink-soft);
+    letter-spacing: 0.06em;
+    color: var(--gooey-text-tertiary);
     white-space: nowrap;
   }
 
@@ -562,7 +562,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     z-index: 1;
     background: var(--gooey-bg-page);
     border-bottom: 1px solid var(--gooey-line-soft);
-    box-shadow: var(--gooey-shadow-sm);
+    box-shadow: var(--gooey-shadow-overlay);
     transition: opacity 150ms ease-out;
   }
   @starting-style {
@@ -577,7 +577,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     display: flex;
     align-items: flex-start;
     gap: var(--gooey-space-6);
-    padding-block: var(--gooey-space-6);
+    padding-block: 32px;
   }
   .mega-col {
     flex: 0 1 272px;
@@ -595,7 +595,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
   .mega-links {
     display: flex;
     flex-direction: column;
-    gap: var(--gooey-space-1);
+    gap: var(--gooey-space-half);
   }
   .mega-cards {
     display: flex;
@@ -608,12 +608,12 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     flex-direction: column;
     gap: var(--gooey-space-2);
     padding: var(--gooey-space-2);
-    border-radius: var(--gooey-radius-md);
+    border-radius: var(--gooey-radius-sm);
     color: var(--gooey-ink);
     text-decoration: none;
   }
   .mega-card:hover {
-    background: var(--gooey-surface-200);
+    background: var(--gooey-bg-hover);
   }
   .mega-card-img {
     display: block;
@@ -631,7 +631,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
   .mega-card-text {
     display: flex;
     flex-direction: column;
-    gap: var(--gooey-space-1);
+    gap: var(--gooey-space-half);
   }
   .mega-card-arrow {
     opacity: 0;
@@ -649,12 +649,12 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     padding: var(--gooey-space-3);
     background: var(--gooey-surface-100);
     border: 1px solid var(--gooey-line-soft);
-    border-radius: var(--gooey-radius-md);
+    border-radius: var(--gooey-radius-sm);
     color: var(--gooey-ink);
     text-decoration: none;
   }
   .mega-feature:hover {
-    background: var(--gooey-surface-200);
+    background: var(--gooey-bg-hover);
   }
   .mega-feature > img {
     height: 222px;
@@ -677,7 +677,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     font-size: var(--gooey-text-md);
     font-weight: var(--gooey-weight-semibold);
     line-height: var(--gooey-leading-tight);
-    color: var(--gooey-blue);
+    color: var(--gooey-brand-blue);
     text-decoration: none;
     white-space: nowrap;
   }
@@ -705,7 +705,8 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     position: fixed;
     inset: var(--site-header-h) 0 0;
     z-index: 99;
-    background: var(--gooey-scrim);
+    /* Figma: the scrim layer at 35%. */
+    background: color-mix(in srgb, var(--gooey-scrim) 35%, transparent);
   }
   .mega-scrim[hidden] {
     display: none;
@@ -730,8 +731,8 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     flex: none;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: var(--gooey-control-height);
+    height: var(--gooey-control-height);
     padding: 0;
     border: 0;
     border-radius: var(--gooey-radius-xs);
@@ -773,7 +774,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     border-bottom: 1px solid var(--gooey-line-soft);
     background: none;
     font-family: inherit;
-    font-size: var(--gooey-text-lg);
+    font-size: var(--gooey-text-h3);
     font-weight: var(--gooey-weight-medium);
     line-height: var(--gooey-leading-tight);
     color: var(--gooey-ink);
@@ -794,7 +795,7 @@ import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";
     margin-bottom: var(--gooey-space-3);
     padding: var(--gooey-space-3) var(--gooey-space-2);
     background: var(--gooey-surface-50);
-    border-radius: var(--gooey-radius-md);
+    border-radius: var(--gooey-radius-sm);
   }
   .mega-group-body[hidden] {
     display: none;

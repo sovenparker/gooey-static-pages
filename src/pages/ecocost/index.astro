@@ -14,7 +14,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         padding: 0;
       }
       body {
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
       }
       a {
         color: var(--gooey-ink);
@@ -28,7 +28,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       [tabindex]:focus-visible,
       input:focus-visible,
       select:focus-visible {
-        outline: 2px solid var(--gooey-teal-700);
+        outline: 2px solid var(--gooey-brand-teal);
         outline-offset: 2px;
       }
       .skip-link {
@@ -38,7 +38,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         z-index: 100;
         padding: var(--gooey-space-2) var(--gooey-space-4);
         background: var(--gooey-ink);
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
         border-radius: var(--gooey-radius-xs);
         font-size: var(--gooey-text-md);
         text-decoration: none;
@@ -46,7 +46,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .skip-link:focus-visible {
         top: var(--gooey-space-2);
-        outline: 2px solid var(--gooey-teal-700);
+        outline: 2px solid var(--gooey-brand-teal);
         outline-offset: 2px;
       }
       .hero-lede a,
@@ -74,7 +74,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         display: block;
         height: 100%;
         width: 0;
-        background: var(--gooey-teal-700);
+        background: var(--gooey-brand-teal);
         transition: width 90ms linear;
       }
 
@@ -111,18 +111,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-weight: var(--gooey-weight-semibold);
         letter-spacing: var(--gooey-tracking-caps);
         text-transform: uppercase;
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
         margin-bottom: var(--gooey-space-5);
       }
       .hero h1 {
         font-family: var(--gooey-font-heading);
         font-weight: var(--gooey-weight-regular);
         font-size: var(--gooey-text-2xl);
-        line-height: var(--gooey-leading-none);
+        line-height: var(--gooey-leading-tight);
         margin: 0 0 var(--gooey-space-5);
-        letter-spacing: 0;
+        letter-spacing: var(--gooey-tracking-display);
         max-width: 18ch;
         text-wrap: pretty;
+      }
+      @media (min-width: 768px) {
+        .hero h1 { font-size: var(--gooey-text-display); }
       }
       .hero-dek {
         font-family: var(--gooey-font-heading);
@@ -154,7 +157,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .hero-btn {
         display: inline-flex;
-        height: 36px;
+        height: var(--gooey-control-height);
         align-items: center;
         justify-content: center;
         gap: var(--gooey-space-2);
@@ -172,11 +175,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .hero-btn.primary {
         background: var(--gooey-ink);
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
       }
       .hero-btn.secondary {
         border: 1px solid var(--gooey-line-default);
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
         color: var(--gooey-ink);
       }
 
@@ -245,7 +248,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-size: var(--gooey-text-sm);
         font-weight: var(--gooey-weight-medium);
         padding: var(--gooey-space-2) var(--gooey-space-4);
-        border-radius: var(--gooey-radius-pill);
+        border-radius: var(--gooey-radius-xs);
         border: 1px solid var(--gooey-line-default);
         color: var(--gooey-ink-muted);
         background: var(--gooey-surface-50);
@@ -267,11 +270,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         gap: var(--gooey-space-3);
         padding: var(--gooey-space-6);
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
       }
       .coalition .ic {
         font-size: var(--gooey-text-xl);
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
         line-height: var(--gooey-leading-none);
       }
       .coalition h3 {
@@ -306,14 +309,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         width: 100%;
         height: auto;
         display: block;
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         border: 1px solid var(--gooey-line-soft);
-        box-shadow: 0 0 20px 0 color-mix(in srgb, var(--gooey-ink) 6%, transparent);
       }
       figure.figure figcaption {
         font-size: var(--gooey-text-sm);
         line-height: var(--gooey-leading-normal);
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
       }
       /* desktop and mobile mockups side by side at equal height */
       .figure-grid.mockups {
@@ -332,7 +334,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       figure.figure img.device {
         border: 0;
         border-radius: 0;
-        box-shadow: none;
       }
       .figure-grid + .prose {
         margin-top: var(--gooey-space-6);
@@ -363,7 +364,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .step-n {
         font-family: var(--gooey-font-heading);
         font-size: var(--gooey-text-xl);
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
       }
       .steps h3 {
         font-family: var(--gooey-font-heading);
@@ -399,9 +400,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .tbl-wrap {
         margin-top: var(--gooey-space-4);
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         overflow-x: auto;
-        box-shadow: 0 1px 3px 0 color-mix(in srgb, var(--gooey-ink) 5%, transparent);
       }
       table.tbl {
         width: 100%;
@@ -418,7 +418,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-weight: var(--gooey-weight-bold);
         letter-spacing: var(--gooey-tracking-caps);
         text-transform: uppercase;
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
         padding: var(--gooey-space-4) var(--gooey-space-5);
         border-bottom: 1px solid var(--gooey-line-default);
         white-space: nowrap;
@@ -459,7 +459,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         flex-direction: column;
         gap: var(--gooey-space-3);
         padding: var(--gooey-space-6);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         border: 1px solid var(--gooey-line-soft);
       }
       .cta-card.primary {
@@ -468,10 +468,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .cta-card .ic {
         font-size: var(--gooey-text-xl);
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
       }
       .cta-card.primary .ic {
-        color: var(--gooey-blue-soft);
+        color: var(--gooey-teal-400); /* brand/gooey-teal in GAIDS Dark */
       }
       .cta-card h3 {
         font-family: var(--gooey-font-heading);
@@ -480,7 +480,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         margin: var(--gooey-space-1) 0 0;
       }
       .cta-card.primary h3 {
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
       }
       .cta-card p {
         margin: 0 0 var(--gooey-space-3);
@@ -489,7 +489,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--gooey-ink-muted);
       }
       .cta-card.primary p {
-        color: color-mix(in srgb, var(--gooey-white) 70%, transparent);
+        color: color-mix(in srgb, var(--gooey-text-inverse) 70%, transparent);
       }
       .cta-btn {
         display: inline-flex;
@@ -499,13 +499,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-size: var(--gooey-text-md);
         font-weight: var(--gooey-weight-semibold);
         padding: var(--gooey-space-3) var(--gooey-space-5);
-        border-radius: var(--gooey-radius-pill);
+        border-radius: var(--gooey-radius-xs);
         background: var(--gooey-ink);
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
         margin-top: auto;
       }
       .cta-card.primary .cta-btn {
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
         color: var(--gooey-ink);
       }
       .cta-btn:hover {
@@ -522,9 +522,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         letter-spacing: var(--gooey-tracking-caps);
         text-transform: uppercase;
         padding: var(--gooey-space-2) var(--gooey-space-4);
-        border-radius: var(--gooey-radius-pill);
-        border: 1px dashed color-mix(in srgb, var(--gooey-white) 35%, transparent);
-        color: color-mix(in srgb, var(--gooey-white) 70%, transparent);
+        border-radius: var(--gooey-radius-xs);
+        border: 1px dashed color-mix(in srgb, var(--gooey-bg-page) 35%, transparent);
+        color: color-mix(in srgb, var(--gooey-text-inverse) 70%, transparent);
         margin-top: var(--gooey-space-2);
       }
 
@@ -545,7 +545,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         gap: var(--gooey-space-4);
         padding: var(--gooey-space-6);
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         background: var(--gooey-surface-50);
       }
       .pg-form label {
@@ -569,17 +569,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--gooey-ink);
         padding: var(--gooey-space-3) var(--gooey-space-3);
         border: 1px solid var(--gooey-line-default);
-        border-radius: var(--gooey-radius-sm);
-        background: var(--gooey-white);
+        border-radius: var(--gooey-radius-xs);
+        background: var(--gooey-bg-input);
       }
       .pg-form select:focus,
       .pg-form input:focus {
-        outline: 2px solid var(--gooey-teal-700);
+        outline: 2px solid var(--gooey-brand-teal);
         outline-offset: -1px;
         border-color: transparent;
       }
       .pg-form :disabled {
-        color: var(--gooey-ink-soft);
+        color: var(--gooey-ink-muted);
         cursor: progress;
       }
       .pg-tokens {
@@ -588,7 +588,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         gap: var(--gooey-space-3);
       }
       .pg-code {
-        border-radius: var(--gooey-radius-md);
+        border-radius: var(--gooey-radius-sm);
         background: var(--gooey-ink);
         overflow: hidden;
       }
@@ -598,12 +598,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         align-items: center;
         padding: var(--gooey-space-2) var(--gooey-space-4);
         font-size: var(--gooey-text-xs);
-        color: color-mix(in srgb, var(--gooey-white) 60%, transparent);
-        border-bottom: 1px solid color-mix(in srgb, var(--gooey-white) 10%, transparent);
+        color: color-mix(in srgb, var(--gooey-text-inverse) 60%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, var(--gooey-bg-page) 10%, transparent);
       }
       .pg-code-head button {
         font: inherit;
-        color: var(--gooey-blue-soft);
+        color: var(--gooey-teal-400); /* brand/gooey-teal in GAIDS Dark */
         background: none;
         border: 0;
         cursor: pointer;
@@ -618,7 +618,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         line-height: var(--gooey-leading-normal);
       }
       .pg-code pre {
-        color: var(--gooey-blue-tint);
+        color: var(--gooey-text-inverse);
       }
       .pg-out {
         min-width: 0;
@@ -630,7 +630,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         margin: 0;
         padding: var(--gooey-space-6);
         border: 1px dashed var(--gooey-line-default);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         font-size: var(--gooey-text-base);
         color: var(--gooey-ink-muted);
       }
@@ -639,8 +639,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .pg-status.error {
         border-style: solid;
-        border-color: var(--gooey-line-default);
-        background: var(--gooey-surface-100);
+        border-color: var(--gooey-run-error-line);
+        background: var(--gooey-run-error-bg);
         color: var(--gooey-danger);
         white-space: pre-wrap;
         align-items: flex-start;
@@ -659,7 +659,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         gap: var(--gooey-space-1);
         padding: var(--gooey-space-5) var(--gooey-space-5);
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
       }
       .pg-stats .k {
         font-size: var(--gooey-text-sm);
@@ -674,7 +674,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         .pg-stats b { font-size: var(--gooey-text-2xl); }
       }
       .pg-stats > div:first-child b {
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
       }
       .pg-stats small {
         font-size: var(--gooey-text-sm);
@@ -684,7 +684,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         margin-top: var(--gooey-space-3);
         padding: var(--gooey-space-5) var(--gooey-space-5);
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
       }
       .pg-row {
         display: flex;
@@ -713,7 +713,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         margin-top: var(--gooey-space-4);
         border-radius: var(--gooey-radius-xs);
         overflow: hidden;
-        background: var(--gooey-surface-200);
+        background: var(--gooey-surface-100);
       }
       .pg-legend {
         display: flex;
@@ -736,7 +736,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .pg-json {
         margin-top: var(--gooey-space-3);
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         overflow: hidden;
       }
       .pg-json summary {
@@ -767,7 +767,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         cursor: zoom-in;
       }
       figure.figure img:focus-visible {
-        outline: 2px solid var(--gooey-teal-700);
+        outline: 2px solid var(--gooey-brand-teal);
         outline-offset: 3px;
       }
       .spotlight {
@@ -778,7 +778,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         align-items: center;
         justify-content: center;
         padding: var(--gooey-space-4);
-        background: color-mix(in srgb, var(--gooey-ink) 82%, transparent);
+        background: var(--gooey-scrim);
         cursor: zoom-out;
         opacity: 0;
         transition: opacity 0.2s ease;
@@ -795,9 +795,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .spotlight img {
         max-width: 100%;
         max-height: 100%;
-        border-radius: var(--gooey-radius-md);
-        background: var(--gooey-white);
-        box-shadow: var(--gooey-shadow-md);
+        border-radius: var(--gooey-radius-sm);
+        background: var(--gooey-bg-page);
+        box-shadow: var(--gooey-shadow-overlay);
       }
       .spotlight-close {
         position: absolute;
@@ -809,13 +809,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         height: 40px;
         border: 0;
         border-radius: var(--gooey-radius-full);
-        background: color-mix(in srgb, var(--gooey-white) 14%, transparent);
-        color: var(--gooey-white);
+        background: var(--gooey-bg-page);
+        color: var(--gooey-ink);
+        box-shadow: var(--gooey-shadow-overlay);
         font-size: var(--gooey-text-lg);
         cursor: pointer;
       }
       .spotlight-close:hover {
-        background: color-mix(in srgb, var(--gooey-white) 24%, transparent);
+        background: var(--gooey-bg-hover);
       }
       body.spotlight-on {
         overflow: hidden;

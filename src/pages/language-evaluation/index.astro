@@ -20,7 +20,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         z-index: 100;
         padding: var(--gooey-space-2) var(--gooey-space-4);
         background: var(--gooey-ink);
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
         border-radius: var(--gooey-radius-xs);
         font-size: var(--gooey-text-md);
         text-decoration: none;
@@ -68,12 +68,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .hero h1 {
         font-family: var(--gooey-font-heading);
-        font-weight: var(--gooey-weight-bold);
+        font-weight: var(--gooey-weight-regular);
         font-size: var(--gooey-text-2xl);
-        line-height: var(--gooey-leading-none);
-        letter-spacing: 0;
+        line-height: var(--gooey-leading-tight);
+        letter-spacing: var(--gooey-tracking-display);
         margin: 0 0 var(--gooey-space-6);
         max-width: 15ch;
+      }
+      @media (min-width: 768px) {
+        .hero h1 { font-size: var(--gooey-text-display); }
       }
       .hero .dek {
         font-family: var(--gooey-font-heading);
@@ -115,9 +118,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         display: block;
         width: 100%;
         height: auto;
-        border: 1px solid color-mix(in srgb, var(--gooey-teal-700) 20%, transparent);
-        border-radius: var(--gooey-radius-lg);
-        box-shadow: 0 18px 48px color-mix(in srgb, var(--gooey-ink) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--gooey-brand-teal) 20%, transparent);
+        border-radius: var(--gooey-radius-md);
       }
       .cta-row {
         display: flex;
@@ -128,7 +130,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         display: inline-flex;
         align-items: center;
         gap: var(--gooey-space-2);
-        min-height: 36px;
+        min-height: var(--gooey-control-height);
         padding: 0 var(--gooey-space-3);
         border-radius: var(--gooey-radius-xs);
         font-size: var(--gooey-text-md);
@@ -139,10 +141,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .btn.primary {
         background: var(--gooey-ink);
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
       }
       .btn.secondary {
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
         color: var(--gooey-ink);
       }
       .btn:hover {
@@ -202,20 +204,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         padding: var(--gooey-space-4) var(--gooey-space-6) var(--gooey-space-4);
         border: 0;
         border-bottom: 2px solid transparent;
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
         color: var(--gooey-ink);
         font: var(--gooey-weight-semibold) var(--gooey-text-base)/var(--gooey-leading-tight) var(--gooey-font-ui);
         cursor: pointer;
       }
       .tab-button:hover {
-        color: var(--gooey-ink-muted);
+        color: var(--gooey-brand-blue);
       }
       .tab-button[aria-selected="true"] {
-        color: var(--gooey-ink-muted);
-        border-bottom-color: var(--gooey-ink-muted);
+        color: var(--gooey-brand-blue);
+        border-bottom-color: var(--gooey-brand-blue);
       }
       .tab-button:focus-visible {
-        outline: 2px solid var(--gooey-ink-muted);
+        outline: 2px solid var(--gooey-brand-blue);
         outline-offset: -4px;
       }
       .tab-panel {
@@ -232,16 +234,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         width: 100%;
         height: auto;
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-md);
-        background: var(--gooey-white);
+        border-radius: var(--gooey-radius-sm);
+        background: var(--gooey-bg-page);
       }
       .eval-chart-frame {
         display: block;
         width: 100%;
         aspect-ratio: 1413 / 752;
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-md);
-        background: var(--gooey-white);
+        border-radius: var(--gooey-radius-sm);
+        background: var(--gooey-bg-page);
       }
       .chart-tools {
         display: flex;
@@ -278,13 +280,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         left: 19px;
         width: 4px;
         overflow: hidden;
-        background: var(--gooey-ink-meta);
+        background: var(--gooey-text-tertiary);
       }
       .theory-timeline-progress {
         display: block;
         width: 100%;
         height: 100%;
-        background: var(--gooey-teal-700);
+        background: var(--gooey-brand-teal);
         transform: scaleY(0);
         transform-origin: top;
         will-change: transform;
@@ -299,7 +301,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         align-items: center;
         gap: var(--gooey-space-3);
         margin: 0;
-        color: var(--gooey-ink-muted);
+        color: var(--gooey-brand-blue);
         font-size: var(--gooey-text-xl);
         font-weight: var(--gooey-weight-semibold);
         line-height: var(--gooey-leading-tight);
@@ -312,7 +314,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         height: 40px;
         padding: var(--gooey-space-1);
         border-radius: var(--gooey-radius-xs);
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
         object-fit: contain;
       }
       .theory-grid {
@@ -326,8 +328,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         overflow: hidden;
         margin: 0;
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-md);
-        background: var(--gooey-white);
+        border-radius: var(--gooey-radius-sm);
+        background: var(--gooey-bg-page);
       }
       .theory-card-image {
         display: block;
@@ -393,12 +395,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         padding: 0;
         overflow: visible;
         border: 0;
-        border-radius: var(--gooey-radius-md);
+        border-radius: var(--gooey-radius-sm);
         background: transparent;
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
       }
       .image-lightbox::backdrop {
-        background: color-mix(in srgb, var(--gooey-ink) 68%, transparent);
+        background: var(--gooey-scrim);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
       }
@@ -414,14 +416,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         max-height: 84vh;
         width: auto;
         height: auto;
-        border-radius: var(--gooey-radius-sm);
-        background: var(--gooey-white);
-        box-shadow: 0 24px 70px color-mix(in srgb, var(--gooey-ink) 35%, transparent);
+        border-radius: var(--gooey-radius-xs);
+        background: var(--gooey-bg-page);
+        box-shadow: var(--gooey-shadow-overlay);
       }
       .image-lightbox-caption {
         margin: 0;
         max-width: 80ch;
-        color: var(--gooey-white);
+        padding: var(--gooey-space-2) var(--gooey-space-3);
+        border-radius: var(--gooey-radius-xs);
+        background: var(--gooey-bg-page);
+        color: var(--gooey-ink);
         font-size: var(--gooey-text-md);
         line-height: var(--gooey-leading-normal);
         text-align: center;
@@ -436,19 +441,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         width: 44px;
         height: 44px;
         padding: 0;
-        border: 1px solid color-mix(in srgb, var(--gooey-white) 55%, transparent);
+        border: 1px solid color-mix(in srgb, var(--gooey-bg-page) 55%, transparent);
         border-radius: var(--gooey-radius-full);
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
         color: var(--gooey-ink);
         font: var(--gooey-weight-regular) var(--gooey-text-2xl)/var(--gooey-leading-none) var(--gooey-font-ui);
         cursor: pointer;
-        box-shadow: 0 8px 24px color-mix(in srgb, var(--gooey-ink) 24%, transparent);
+        box-shadow: var(--gooey-shadow-overlay);
       }
       .image-lightbox-close:hover {
         background: var(--gooey-surface-50);
       }
       .image-lightbox-close:focus-visible {
-        outline: 3px solid var(--gooey-teal-700);
+        outline: 3px solid var(--gooey-brand-teal);
         outline-offset: 3px;
       }
       .reveal {
@@ -489,7 +494,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .steps li {
         background: var(--gooey-surface-50);
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         padding: var(--gooey-space-5) var(--gooey-space-5);
       }
       .steps li b {
@@ -537,7 +542,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         margin: 0;
         padding: 0 0 0 var(--gooey-space-4);
         font-size: var(--gooey-text-sm);
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
         line-height: var(--gooey-leading-normal);
       }
       .ref-list li {
@@ -563,7 +568,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           margin-top: var(--gooey-space-6);
         }
         .hero-workflow img {
-          border-radius: var(--gooey-radius-md);
+          border-radius: var(--gooey-radius-sm);
         }
         .theory-phases {
           padding-left: 48px;

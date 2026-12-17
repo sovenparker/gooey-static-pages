@@ -14,7 +14,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         padding: 0;
       }
       body {
-        background: var(--gooey-white);
+        background: var(--gooey-bg-page);
       }
       a {
         color: var(--gooey-ink);
@@ -26,7 +26,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       a:focus-visible,
       button:focus-visible,
       [tabindex]:focus-visible {
-        outline: 2px solid var(--gooey-teal-700);
+        outline: 2px solid var(--gooey-brand-teal);
         outline-offset: 2px;
       }
       .skip-link {
@@ -36,7 +36,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         z-index: 100;
         padding: var(--gooey-space-2) var(--gooey-space-4);
         background: var(--gooey-ink);
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
         border-radius: var(--gooey-radius-xs);
         font-size: var(--gooey-text-md);
         text-decoration: none;
@@ -44,7 +44,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .skip-link:focus-visible {
         top: var(--gooey-space-2);
-        outline: 2px solid var(--gooey-teal-700);
+        outline: 2px solid var(--gooey-brand-teal);
         outline-offset: 2px;
       }
       .hero-lede a,
@@ -67,7 +67,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         display: block;
         height: 100%;
         width: 0;
-        background: var(--gooey-teal-700);
+        background: var(--gooey-brand-teal);
         transition: width 90ms linear;
       }
 
@@ -125,7 +125,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-weight: var(--gooey-weight-semibold);
         letter-spacing: var(--gooey-tracking-caps);
         text-transform: uppercase;
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
         margin-bottom: var(--gooey-space-5);
       }
       .hero-dek {
@@ -199,13 +199,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         height: 320px;
         object-fit: cover;
         display: block;
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         border: 1px solid var(--gooey-line-soft);
       }
       .gallery figcaption {
         font-size: var(--gooey-text-sm);
         line-height: var(--gooey-leading-normal);
-        color: var(--gooey-ink-meta);
+        color: var(--gooey-ink-muted);
       }
       @media (max-width: 900px) {
         .overview-grid {
@@ -243,7 +243,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-size: var(--gooey-text-sm);
         font-weight: var(--gooey-weight-medium);
         padding: var(--gooey-space-2) var(--gooey-space-4);
-        border-radius: var(--gooey-radius-pill);
+        border-radius: var(--gooey-radius-xs);
         border: 1px solid var(--gooey-line-default);
         color: var(--gooey-ink-muted);
         background: var(--gooey-surface-50);
@@ -265,7 +265,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         gap: var(--gooey-space-1);
         padding: var(--gooey-space-5) var(--gooey-space-5);
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         background: var(--gooey-surface-50);
       }
       .stats .k {
@@ -281,7 +281,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         .stats b { font-size: var(--gooey-text-2xl); }
       }
       .stats > div:first-child b {
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
       }
       .stats small {
         font-size: var(--gooey-text-sm);
@@ -304,11 +304,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         gap: var(--gooey-space-3);
         padding: var(--gooey-space-6);
         border: 1px solid var(--gooey-line-soft);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
       }
       .cards .ic {
         font-size: var(--gooey-text-xl);
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
         line-height: var(--gooey-leading-none);
       }
       .cards h3 {
@@ -336,7 +336,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-family: var(--gooey-font-heading);
         font-size: var(--gooey-text-2xl);
         line-height: var(--gooey-leading-tight);
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
       }
 
       /* ---------- steps ---------- */
@@ -368,7 +368,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .step-n {
         font-family: var(--gooey-font-heading);
         font-size: var(--gooey-text-xl);
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
       }
       .steps h3 {
         font-family: var(--gooey-font-heading);
@@ -397,7 +397,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         flex-direction: column;
         gap: var(--gooey-space-3);
         padding: var(--gooey-space-6);
-        border-radius: var(--gooey-radius-lg);
+        border-radius: var(--gooey-radius-md);
         border: 1px solid var(--gooey-line-soft);
       }
       .cta-card.primary {
@@ -406,10 +406,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .cta-card .ic {
         font-size: var(--gooey-text-xl);
-        color: var(--gooey-teal-700);
+        color: var(--gooey-brand-teal);
       }
       .cta-card.primary .ic {
-        color: var(--gooey-blue-soft);
+        color: var(--gooey-teal-400); /* brand/gooey-teal in GAIDS Dark */
       }
       .cta-card h3 {
         font-family: var(--gooey-font-heading);
@@ -418,7 +418,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         margin: var(--gooey-space-1) 0 0;
       }
       .cta-card.primary h3 {
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
       }
       .cta-card p {
         margin: 0;
@@ -427,7 +427,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--gooey-ink-muted);
       }
       .cta-card.primary p {
-        color: color-mix(in srgb, var(--gooey-white) 70%, transparent);
+        color: color-mix(in srgb, var(--gooey-text-inverse) 70%, transparent);
       }
       .cta-btn {
         display: inline-flex;
@@ -437,9 +437,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-size: var(--gooey-text-md);
         font-weight: var(--gooey-weight-semibold);
         padding: var(--gooey-space-3) var(--gooey-space-5);
-        border-radius: var(--gooey-radius-pill);
+        border-radius: var(--gooey-radius-xs);
         background: var(--gooey-ink);
-        color: var(--gooey-white);
+        color: var(--gooey-text-inverse);
         margin-top: var(--gooey-space-2);
       }
       .cta-btn:hover {

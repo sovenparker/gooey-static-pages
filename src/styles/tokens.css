@@ -1,47 +1,132 @@
 /* Gooey design tokens, shared by every page built with BaseLayout.
-   The first block is gooey-server's design system (the main app's tokens): its names, in its order, and its values
-   written as it writes them. Where this repo's value differs, the token keeps this repo's value and says "open";
-   docs/design-tokens.md lists those for a decision. Tokens the server doesn't have come after, in their own block.
+   Values follow GAIDS, the Figma design system ("GAIDS", file 7wRztN1MVtGDdox6PfctVs): primitives first, then the
+   semantic tokens, which always point at a primitive and never hold a hex of their own (decided 2026-12-17).
+   Names: a token gooey-server also has keeps gooey-server's name until it renames; anything added since takes its
+   GAIDS name. docs/design-tokens.md lists where gooey-server's values are still behind GAIDS.
    The content column (--maxw, --pad-x) is shared, at the end; other page layout values stay in the page's own :root. */
 :root {
-  /* ---- gooey-server's set ---- */
+  /* ---- GAIDS primitives (Figma .Color/Primitives): the full ramps. The semantic tokens below point at these.
+     Use a primitive directly only in artwork: SVG shapes, chart and illustration fills. Text and UI take a
+     semantic token. ---- */
+  --gooey-white: #ffffff;
+  --gooey-black: #000000;
 
-  --gooey-ink: #0a1021; /* ink */
-  --gooey-line-default: #d9d9d9; /* line */
-  --gooey-line-soft: #e6e6e6; /* line-soft */
-  --gooey-surface-50: #fbfaf8; /* surface-50 */
-  --gooey-surface-100: #f7f5f2; /* surface-100 */
-  --gooey-surface-200: #f1eeea; /* surface-200. Open: the server has #f1f2f4 */
-  --gooey-bg-page: #fffefd; /* bg */
-  --gooey-scrim: rgb(10 16 33 / 30%); /* the app drawer's backdrop */
+  --gooey-surface-0: #fffefd;
+  --gooey-surface-50: #fbfaf8;
+  --gooey-surface-100: #f7f5f2;
+  --gooey-surface-200: #f0eeeb;
+  --gooey-surface-300: #eae7e3;
+  --gooey-surface-400: #dedad4;
+  --gooey-surface-500: #b8b4ad;
+  --gooey-surface-600: #8f8a84;
+  --gooey-surface-700: #514d48;
+  --gooey-surface-800: #3b3835;
+  --gooey-surface-900: #302c27;
+  --gooey-surface-950: #16110d;
 
-  --gooey-line-strong: #b9b9b9; /* line/strong */
-  --gooey-ink-muted: #4b587a; /* ink-muted (= text/secondary) */
+  --gooey-neutral-50: #f7f7f7;
+  --gooey-neutral-100: #f2f2f2;
+  --gooey-neutral-200: #e0e1e5;
+  --gooey-neutral-300: #d1d3d9;
+  --gooey-neutral-400: #a9abb2;
+  --gooey-neutral-500: #8c8f99;
+  --gooey-neutral-600: #717580;
+  --gooey-neutral-700: #565a66;
+  --gooey-neutral-750: #4b4e59;
+  --gooey-neutral-800: #3b404d;
+  --gooey-neutral-900: #232837;
+  --gooey-neutral-950: #0a1021;
 
-  /* Not in the Figma set; the server added them for its own surfaces. */
-  --gooey-brand: #027d70; /* the Ask Gooey mark's green. Open: these pages' teal is --gooey-teal-700 */
-  --gooey-danger: #c0392b; /* destructive action */
-  --gooey-warn: #f0a020; /* the app's unpublished-changes dot */
-  --gooey-ok-wash: #eaf6ee; /* the app run bar's cost tint */
-  --gooey-row-selected: #eae7e3; /* the app model picker's selected row */
+  --gooey-teal-50: #f6f9f7;
+  --gooey-teal-100: #e6f2f0;
+  --gooey-teal-200: #d3ebe9;
+  --gooey-teal-300: #96dcd5;
+  --gooey-teal-400: #63d8ce;
+  --gooey-teal-500: #1dcdbc;
+  --gooey-teal-600: #0ac2b0;
+  --gooey-teal-700: #00998a;
+  --gooey-teal-800: #00665c;
+  --gooey-teal-900: #00332e;
+  --gooey-teal-950: #001a17;
 
+  --gooey-blue-50: #f0f3fb;
+  --gooey-blue-100: #e9ecf3;
+  --gooey-blue-200: #d7dcea;
+  --gooey-blue-300: #c0c7dc;
+  --gooey-blue-400: #a2a9d3;
+  --gooey-blue-500: #868bce;
+  --gooey-blue-600: #5d5bd0;
+  --gooey-blue-700: #443fcf;
+  --gooey-blue-800: #2f2db5;
+  --gooey-blue-900: #121481;
+  --gooey-blue-950: #17174f;
+
+  --gooey-amber-50: #fffbeb;
+  --gooey-amber-100: #fff7d8;
+  --gooey-amber-200: #fceaa8;
+  --gooey-amber-300: #f0dc92;
+  --gooey-amber-400: #ebbf63;
+  --gooey-amber-500: #df9c3a;
+  --gooey-amber-600: #c47d1d;
+  --gooey-amber-700: #a36100;
+  --gooey-amber-800: #7d4b00;
+  --gooey-amber-900: #543200;
+  --gooey-amber-950: #2e2610;
+
+  --gooey-coral-50: #fff1f1;
+  --gooey-coral-100: #ffe1e2;
+  --gooey-coral-200: #ffc7c8;
+  --gooey-coral-300: #ffa0a2;
+  --gooey-coral-400: #f07577;
+  --gooey-coral-500: #e05356;
+  --gooey-coral-600: #d03234;
+  --gooey-coral-700: #c11417;
+  --gooey-coral-800: #a01416;
+  --gooey-coral-900: #84181a;
+  --gooey-coral-950: #480708;
+
+  /* ---- gooey-server's names, GAIDS's values ---- */
+
+  --gooey-ink: var(--gooey-neutral-950); /* text/primary, action/primary */
+  --gooey-line-default: var(--gooey-neutral-300); /* line/default */
+  --gooey-line-soft: var(--gooey-neutral-200); /* line/soft */
+  --gooey-bg-page: var(--gooey-surface-0); /* bg/page */
+  --gooey-scrim: color-mix(in srgb, var(--gooey-neutral-950) 50%, transparent); /* bg/scrim */
+
+  --gooey-line-strong: var(--gooey-neutral-500); /* line/strong */
+  --gooey-ink-muted: var(--gooey-neutral-700); /* text/secondary: 6.84:1 on bg-page */
+  --gooey-danger: var(--gooey-coral-700); /* status/danger: 6.17:1 on bg-page */
+  --gooey-warn: var(--gooey-amber-700); /* status/warning: 4.89:1 on bg-page */
+  --gooey-ok-wash: var(--gooey-teal-100); /* bg/ok-wash */
+  --gooey-row-selected: var(--gooey-surface-300); /* bg/selected */
+
+  /* ---- GAIDS names, for roles gooey-server has no token for yet ---- */
+  --gooey-brand-teal: var(--gooey-teal-800); /* brand/gooey-teal: 6.82:1 on bg-page. Text and UI */
+  --gooey-brand-blue: var(--gooey-blue-800); /* brand/gooey-blue: 9.64:1 on bg-page */
+  --gooey-bg-hover: var(--gooey-surface-200); /* bg/hover */
+  --gooey-bg-input: var(--gooey-white); /* bg/input */
+  --gooey-text-tertiary: var(--gooey-neutral-600); /* text/tertiary: 4.57:1 on bg-page */
+  --gooey-text-inverse: var(--gooey-surface-0); /* text/inverse, action/on-primary */
+  --gooey-run-error-bg: var(--gooey-coral-50); /* run/error-bg */
+  --gooey-run-error-line: var(--gooey-coral-200); /* run/error-line */
+
+  --gooey-space-half: 2px; /* space/half - sparingly, inside small components */
   --gooey-space-1: 4px; /* space/1 */
   --gooey-space-2: 8px; /* space/2 */
   --gooey-space-3: 12px; /* space/3 */
   --gooey-space-4: 16px; /* space/4 */
-  --gooey-space-5: 20px; /* on the 4px step, not in Figma */
-  --gooey-space-6: 24px; /* on the 4px step, not in Figma */
+  --gooey-space-5: 20px; /* space/5 */
+  --gooey-space-6: 24px; /* space/6. The scale stops here: larger values stay literals, listed in check_tokens.py */
 
-  --gooey-radius-xs: 8px; /* radius/xs - buttons */
-  --gooey-radius-sm: 10px; /* controls in a row */
-  --gooey-radius-md: 12px; /* cards */
-  --gooey-radius-lg: 16px; /* panels, the About portrait */
-  --gooey-radius-pill: 32px; /* radius/pill */
-  --gooey-radius-full: 99px; /* radius/full - avatars, round dots */
+  /* Pick by role. GAIDS has no 24px or 32px step, and wide shapes are never pills. */
+  --gooey-radius-xs: 8px; /* radius/small - buttons, inputs, tabs, tags, chips */
+  --gooey-radius-sm: 12px; /* radius/regular - menus, inner cards */
+  --gooey-radius-md: 16px; /* radius/big - cards, panels, dialogs */
+  --gooey-radius-full: 99px; /* radius/full - circles only: avatars, dots, round icon buttons */
 
-  /* Open: the server falls back to basiercircle, the app's old face, which these pages never load. */
-  --gooey-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --gooey-font-heading: "Domine", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  /* The full stacks, from GAIDS's Font variables. */
+  --gooey-font-ui: "Inter", basiercircle, sans-serif;
+  --gooey-font-heading: "Domine", basiercircle, Georgia, serif;
   --gooey-font-mono: var(
     --bs-font-monospace,
     SFMono-Regular,
@@ -61,6 +146,10 @@
   --gooey-text-lg: 1.25rem; /* 20 */
   --gooey-text-xl: 1.5rem; /* 24 */
   --gooey-text-2xl: 2rem; /* 32 */
+  /* Sizes of GAIDS text styles the steps above don't have. */
+  --gooey-text-h3: 1.125rem; /* 18, Heading/H3 */
+  --gooey-text-h1: 2.5rem; /* 40, Heading/H1 */
+  --gooey-text-display: 3rem; /* 48, Display */
 
   --gooey-leading-none: 1;
   --gooey-leading-tight: 1.2;
@@ -72,30 +161,11 @@
   --gooey-weight-bold: 700;
 
   --gooey-tracking-caps: 0.04em; /* uppercase eyebrow labels */
+  --gooey-tracking-display: -0.02em; /* Display */
 
-  --gooey-control-height: 40px; /* text inputs and selects */
+  --gooey-control-height: 36px; /* control/height - every single-line control in a row: buttons, inputs, selects */
 
-  --gooey-accent: #02c4c8; /* the brand cyan: checked toggles, sliders, focus */
-  --gooey-accent-ring: rgb(2 196 200 / 30%);
-
-  /* ---- Only on these pages, not in gooey-server's set (docs/design-tokens.md) ---- */
-
-  --gooey-ink-soft: rgb(90, 98, 117);
-  --gooey-ink-meta: rgb(99, 99, 99);
-  --gooey-white: #fff;
-  --gooey-surface-150: rgb(244, 241, 238);
-  --gooey-surface-300: rgb(235, 231, 226);
-
-  --gooey-teal-700: #00998a;
-  --gooey-teal-800: #00766b;
-  /* Open for the designer: sovereignty's #789ed6 here, the brand indigo #2f2db5 on the generated language pages. */
-  --gooey-blue: rgb(120, 158, 214);
-  --gooey-blue-soft: rgb(184, 212, 238);
-  --gooey-blue-tint: rgb(235, 242, 251);
-  --gooey-green: rgb(34, 167, 93);
-
-  --gooey-shadow-sm: 0 0 16px 0 rgba(0, 0, 0, 0.1);
-  --gooey-shadow-md: 0 0 16px 0 rgba(0, 0, 0, 0.12);
+  --gooey-shadow-overlay: 0 1px 5px color-mix(in srgb, var(--gooey-black) 10%, transparent); /* Elevation/3 Overlay */
 
   /* The MegaMenu header's height (Header.astro; 56px on phones, below). */
   --site-header-h: 64px;

@@ -13,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         --bg-surface: var(--gooey-surface-50);
         --bg-panel: var(--gooey-surface-100);
         --action-primary: var(--gooey-ink);
-        --action-on-primary: var(--gooey-white);
+        --action-on-primary: var(--gooey-text-inverse);
         --action-hover: var(--gooey-ink-muted);
         --line-soft: var(--gooey-line-soft);
         /* Secondary ink as a control edge: >=6.3:1 on the page's neutral surfaces. */
@@ -21,7 +21,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         --focus-ring: var(--gooey-ink-muted);
         --section-space: clamp(48px, 6vw, 80px);
         --column-gap: clamp(32px, 5vw, 64px);
-        --control-height: 36px;
       }
       html { scroll-padding-top: calc(var(--site-header-h) + var(--gooey-space-6)); }
       body { margin: 0; background: var(--bg-page); font-size: var(--gooey-text-base); line-height: var(--gooey-leading-normal); }
@@ -38,10 +37,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--column-gap); align-items: center; }
       .eyebrow { margin: 0 0 var(--gooey-space-3); color: var(--text-secondary); font-weight: var(--gooey-weight-medium); font-size: var(--gooey-text-xs); line-height: var(--gooey-leading-normal); }
       h1,h2,h3 { font-family: var(--gooey-font-heading); font-weight: var(--gooey-weight-regular); line-height: var(--gooey-leading-tight); letter-spacing: 0; overflow-wrap: anywhere; }
-      h1 { max-width: 20ch; margin: 0 0 var(--gooey-space-6); font-size: 2.5rem; }
+      h1 { max-width: 20ch; margin: 0 0 var(--gooey-space-6); font-size: var(--gooey-text-h1); }
       .hero-dek { max-width: 60ch; margin: 0 0 var(--gooey-space-6); color: var(--text-primary); font-size: var(--gooey-text-base); }
       .actions { display: flex; flex-wrap: wrap; gap: var(--gooey-space-3); }
-      .btn, .bottom-cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--gooey-space-2); min-height: var(--control-height); padding: var(--gooey-space-2) var(--gooey-space-3); border: 1px solid var(--control-edge); border-radius: var(--gooey-radius-xs); background: var(--bg-page); color: var(--text-primary); font-size: var(--gooey-text-md); font-weight: var(--gooey-weight-semibold); line-height: var(--gooey-leading-tight); text-align: center; text-decoration: none; }
+      .btn, .bottom-cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--gooey-space-2); min-height: var(--gooey-control-height); padding: var(--gooey-space-2) var(--gooey-space-3); border: 1px solid var(--control-edge); border-radius: var(--gooey-radius-xs); background: var(--bg-page); color: var(--text-primary); font-size: var(--gooey-text-md); font-weight: var(--gooey-weight-semibold); line-height: var(--gooey-leading-tight); text-align: center; text-decoration: none; }
       .btn:hover, .bottom-cta:hover { background: var(--bg-panel); }
       .btn.primary, .bottom-cta.primary { color: var(--action-on-primary); background: var(--action-primary); border-color: var(--action-primary); }
       .btn.primary:hover, .bottom-cta.primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
@@ -69,7 +68,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .founder-letter h2 { margin: 0; font-size: var(--gooey-text-2xl); }
       .founder-letter blockquote { margin: 0; }
       .founder-letter blockquote p { max-width: 80ch; margin: 0; color: var(--text-primary); font-size: var(--gooey-text-base); }
-      .badge-card { width: min(100%, 320px); justify-self: end; background: var(--gooey-white); border: 1px solid var(--line-soft); border-radius: var(--gooey-radius-lg); padding: var(--gooey-space-6); text-decoration: none; }
+      .badge-card { width: min(100%, 320px); justify-self: end; background: var(--gooey-bg-page); border: 1px solid var(--line-soft); border-radius: var(--gooey-radius-md); padding: var(--gooey-space-6); text-decoration: none; }
       .badge-card:hover { border-color: var(--control-edge); }
       .badge-card img { width: 100%; height: auto; }
       .badge-note { display: block; margin: var(--gooey-space-5) 0 0; color: var(--text-secondary); font-size: var(--gooey-text-md); text-align: center; }
@@ -78,16 +77,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .section-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: var(--column-gap); align-items: start; }
       .section-num { display: inline-block; margin-right: var(--gooey-space-2); color: var(--text-secondary); font-size: var(--gooey-text-xs); font-weight: var(--gooey-weight-medium); font-variant-numeric: tabular-nums; }
       .section-num + .eyebrow { display: inline; }
-      .section-side-image { margin: var(--gooey-space-6) 0 0; border-radius: var(--gooey-radius-lg); overflow: hidden; background: var(--bg-panel); }
+      .section-side-image { margin: var(--gooey-space-6) 0 0; border-radius: var(--gooey-radius-md); overflow: hidden; background: var(--bg-panel); }
       .section-side-image img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: center; }
-      .impact-carousel { margin: var(--gooey-space-6) 0 0; border: 1px solid var(--line-soft); border-radius: var(--gooey-radius-lg); background: var(--bg-page); }
+      .impact-carousel { margin: var(--gooey-space-6) 0 0; border: 1px solid var(--line-soft); border-radius: var(--gooey-radius-md); background: var(--bg-page); }
       .carousel-viewport { position: relative; aspect-ratio: 1; overflow: hidden; touch-action: pan-y; }
       .carousel-slide { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--gooey-space-4); opacity: 0; visibility: hidden; }
       .carousel-slide.active { opacity: 1; visibility: visible; }
       .carousel-slide img,.carousel-slide video { width: 100%; height: 100%; object-fit: contain; }
-      .carousel-image-open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--gooey-radius-lg) var(--gooey-radius-lg) 0 0; background: transparent; cursor: zoom-in; }
-      .image-viewer { width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: var(--gooey-space-4); border: 1px solid var(--line-soft); border-radius: var(--gooey-radius-lg); background: var(--bg-page); color: var(--text-primary); }
-      .image-viewer::backdrop { background: rgb(0 0 0 / 75%); }
+      .carousel-image-open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--gooey-radius-md) var(--gooey-radius-md) 0 0; background: transparent; cursor: zoom-in; }
+      .image-viewer { width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: var(--gooey-space-4); border: 0; border-radius: var(--gooey-radius-md); background: var(--bg-page); box-shadow: var(--gooey-shadow-overlay); color: var(--text-primary); }
+      .image-viewer::backdrop { background: var(--gooey-scrim); }
       .image-viewer-close { display: flex; margin-left: auto; margin-bottom: var(--gooey-space-3); cursor: pointer; }
       .image-viewer img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 180px); object-fit: contain; }
       .image-viewer p { margin: var(--gooey-space-3) 0 0; font-size: var(--gooey-text-md); }
@@ -97,7 +96,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .impact-carousel .impact-grid .impact { display: none; padding: var(--gooey-space-4); border-top: 0; }
       .impact-carousel .impact-grid .impact.active { display: grid; }
       .carousel-controls { display: flex; align-items: center; justify-content: center; gap: var(--gooey-space-2); padding: var(--gooey-space-2); border-top: 1px solid var(--line-soft); }
-      .carousel-arrow { min-width: var(--control-height); min-height: var(--control-height); border: 1px solid var(--control-edge); border-radius: var(--gooey-radius-xs); background: var(--bg-page); color: var(--text-primary); font: var(--gooey-weight-medium) var(--gooey-text-md)/var(--gooey-leading-tight) var(--gooey-font-ui); cursor: pointer; }
+      .carousel-arrow { min-width: var(--gooey-control-height); min-height: var(--gooey-control-height); border: 1px solid var(--control-edge); border-radius: var(--gooey-radius-xs); background: var(--bg-page); color: var(--text-primary); font: var(--gooey-weight-medium) var(--gooey-text-md)/var(--gooey-leading-tight) var(--gooey-font-ui); cursor: pointer; }
       .carousel-arrow:hover { background: var(--bg-panel); }
       .carousel-arrow.prev { margin-right: auto; }
       .carousel-arrow.next { margin-left: auto; }
@@ -118,7 +117,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .principle h3 { margin: 0; font-size: var(--gooey-text-base); }
       .technology-heading { margin-bottom: var(--gooey-space-6); }
       .technology-heading h2 { margin-bottom: 0; }
-      .technology-image { margin: 0 0 var(--gooey-space-6); overflow: hidden; border-radius: var(--gooey-radius-lg); background: var(--bg-panel); }
+      .technology-image { margin: 0 0 var(--gooey-space-6); overflow: hidden; border-radius: var(--gooey-radius-md); background: var(--bg-panel); }
       .technology-image a { display: block; }
       .technology-image img { width: 100%; height: auto; }
       .technology-list { max-width: 80ch; margin: 0 0 var(--gooey-space-5); padding-left: var(--gooey-space-6); }
@@ -142,7 +141,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .case-study-copy h3 { margin: 0; font-size: var(--gooey-text-base); }
       .case-study-copy p { margin: 0; color: var(--text-primary); font-size: var(--gooey-text-md); }
       .case-study-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gooey-space-3); margin-top: auto; }
-      .case-study-links > a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--control-height); }
+      .case-study-links > a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--gooey-control-height); }
       .case-study-copy a { font-size: var(--gooey-text-md); font-weight: var(--gooey-weight-semibold); }
       .commitment { padding: var(--section-space) 0; }
       .commitment h2 { max-width: 32ch; margin: 0 0 var(--gooey-space-6); font-size: var(--gooey-text-2xl); }
